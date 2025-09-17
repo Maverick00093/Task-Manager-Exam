@@ -1,0 +1,61 @@
+<!-- Individual Task Item Component -->
+<div class="col-md-6 col-lg-4 mb-4">
+    <div class="task-card card h-100">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge priority-<%= task.priority %>">
+                    <%= task.priority.toUpperCase() %>
+                </span>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-three-dots-vertical"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/tasks/edit/<%= task._id %>">
+                                <i class="bi bi-pencil me-2"></i>Edit
+                            </a></li>
+                        <li><button class="dropdown-item text-danger" onclick="deleteTask('<%= task._id %>')">
+                                <i class="bi bi-trash me-2"></i>Delete
+                            </button></li>
+                    </ul>
+                    </div>
+
+            </div>
+
+            <h5 class="card-title">
+                <%= task.title %>
+            </h5>
+            <% if (task.description) { %>
+                <p class="card-text text-muted small">
+                    <%= task.description %>
+                </p>
+                <% } %>
+
+                    <div class="d-flex align-items-center justify-content-between mt-3">
+                        <span class="badge" style="background-color: <%= task.category.color %>; color: white;">
+                            <%= task.category.name %>
+                        </span>
+                        <button class="btn btn-sm status-toggle 
+                       <%= task.status === 'completed' ? 'btn-success' : 'btn-outline-success' %>"
+                            onclick="toggleStatus('<%= task._id %>')">
+                            <i class="bi <%= task.status === 'completed' ? 'bi-check-circle-fill' : 'bi-circle' %>"></i>
+                        </button>
+                    </div>
+
+                    <% if (user.role==='admin' && task.user) { %>
+                        <small class="text-muted d-block mt-2">
+                            <i class="bi bi-person me-1"></i>
+                            <%= task.user.firstName %>
+                                <%= task.user.lastName %>
+                        </small>
+                        <% } %>
+
+                            <% if (task.dueDate) { %>
+                                <small class="text-muted d-block mt-1">
+                                    <i class="bi bi-calendar me-1"></i>
+                                    Due: <%= new Date(task.dueDate).toLocaleDateString() %>
+                                </small>
+                                <% } %>
+        </div>
+    </div>
+</div>
